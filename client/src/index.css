@@ -1,0 +1,237 @@
+@import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-display: "Fraunces Variable", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "DM Sans Variable", "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Espresso — dark warm brown family */
+  --color-espresso-950: #140d09;
+  --color-espresso-900: #20130c;
+  --color-espresso-800: #2d1b12;
+  --color-espresso-700: #41281b;
+  --color-espresso-600: #5a3927;
+
+  /* Clay — terracotta orange family */
+  --color-clay-800: #7f2f14;
+  --color-clay-700: #9a3a19;
+  --color-clay-600: #b4471f;
+  --color-clay-500: #c8552b;
+  --color-clay-400: #dd7448;
+  --color-clay-200: #f1c9b2;
+  --color-clay-100: #f7e3d6;
+  --color-clay-50: #fbf1ea;
+
+  /* Cream — warm beige family */
+  --color-cream-50: #fcf7ef;
+  --color-cream-100: #f7eedf;
+  --color-cream-200: #efe1cc;
+  --color-cream-300: #e3cfb2;
+  --color-cream-400: #d2b892;
+
+  /* Forest — deep green family */
+  --color-forest-900: #182a1e;
+  --color-forest-800: #223a2a;
+  --color-forest-700: #2c4a36;
+  --color-forest-600: #3a5d45;
+  --color-forest-500: #4d7458;
+  --color-forest-100: #e3ebe0;
+
+  /* Saffron — small accents */
+  --color-saffron-600: #b77d20;
+  --color-saffron-500: #d69a32;
+  --color-saffron-400: #e5b45c;
+  --color-saffron-100: #f8ecd4;
+
+  /* Ink — warm neutral text */
+  --color-ink-700: #46392f;
+  --color-ink-600: #5d5046;
+  --color-ink-500: #7a6c60;
+  --color-ink-400: #9a8d81;
+
+  /* Elevation */
+  --shadow-card: 0 1px 2px rgb(46 24 12 / 0.05), 0 18px 40px -22px rgb(46 24 12 / 0.25);
+  --shadow-warm: 0 30px 70px -32px rgb(40 20 10 / 0.45);
+  --shadow-lift: 0 2px 4px rgb(46 24 12 / 0.06), 0 28px 56px -24px rgb(46 24 12 / 0.35);
+
+  /* Radii */
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.75rem;
+
+  /* Motion */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-marquee: marquee 48s linear infinite;
+  --animate-spin-slow: spin 14s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cream-50 font-sans text-ink-700 antialiased;
+    font-feature-settings: "ss01" 1;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    @apply font-display text-espresso-900;
+    font-variation-settings: "SOFT" 0, "WONK" 0;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--color-clay-600);
+    color: var(--color-cream-50);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-clay-500);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  button,
+  [role="button"],
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  /* Remove number input spinners for quantity controls */
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 font-sans text-[11px] font-semibold uppercase tracking-[0.26em] text-clay-600;
+  }
+
+  .eyebrow-light {
+    @apply inline-flex items-center gap-2.5 font-sans text-[11px] font-semibold uppercase tracking-[0.26em] text-saffron-400;
+  }
+
+  .section-pad {
+    @apply py-20 sm:py-24 lg:py-32;
+  }
+
+  .lead {
+    @apply text-[17px] leading-relaxed text-ink-600 sm:text-lg;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-[13px] font-semibold tracking-wide text-espresso-800;
+  }
+
+  .field-input {
+    @apply w-full rounded-xl border border-cream-300 bg-white px-4 py-3 text-[15px] text-espresso-900 shadow-[inset_0_1px_2px_rgba(46,24,12,0.04)] transition placeholder:text-ink-400 hover:border-cream-400 focus:border-clay-500 focus:ring-4 focus:ring-clay-500/15 focus:outline-none disabled:cursor-not-allowed disabled:bg-cream-100 disabled:text-ink-400;
+  }
+
+  .field-input-error {
+    @apply border-red-400 hover:border-red-500 focus:border-red-500 focus:ring-red-500/15;
+  }
+
+  .hide-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* subtle paper grain */
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+  }
+
+  /* fine diagonal stripe texture for dark panels */
+  .stripes {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgb(255 255 255 / 0.035) 0,
+      rgb(255 255 255 / 0.035) 1px,
+      transparent 1px,
+      transparent 12px
+    );
+  }
+
+  .text-shadow-hero {
+    text-shadow: 0 2px 30px rgb(15 8 4 / 0.45);
+  }
+
+  .link-arrow {
+    @apply inline-flex items-center gap-2 text-sm font-semibold text-clay-600 transition-colors hover:text-clay-700;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Thin warm scrollbar on desktop */
+@media (min-width: 1024px) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-cream-100);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-cream-400);
+    border-radius: 999px;
+    border: 2px solid var(--color-cream-100);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-clay-400);
+  }
+}
