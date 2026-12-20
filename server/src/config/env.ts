@@ -51,6 +51,12 @@ const envSchema = z.object({
   INSTAGRAM_ACCESS_TOKEN: z.string().optional().default(''),
   INSTAGRAM_BUSINESS_ACCOUNT_ID: z.string().optional().default(''),
   INSTAGRAM_PROFILE_URL: z.string().optional().default(''),
+
+  // Unified platform settings
+  UPLOAD_DIR: z.string().optional().default(''),
+  INTEGRATION_ENCRYPTION_KEY: z.string().optional().default(''),
+  PAYMENT_PROVIDER: z.string().optional().default(''),
+  PAYMENT_WEBHOOK_SECRET: z.string().optional().default(''),
 });
 
 const parsed = envSchema.safeParse(process.env);

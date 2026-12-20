@@ -13,8 +13,8 @@ export function App() {
     <BrowserRouter>
       <SettingsProvider>
         <Routes>
+          <Route index element={<HomePage />} />
           <Route element={<SiteLayout />}>
-            <Route index element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/menu" element={<MenuPage />} />
             <Route path="/reservations" element={<ReservationsPage />} />

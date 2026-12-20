@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">
+  <defs>
+    <linearGradient id="saA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff7a2f"/>
+      <stop offset=".6" stop-color="#d93c12"/>
+      <stop offset="1" stop-color="#8e1f08"/>
+    </linearGradient>
+    <radialGradient id="carA" cx=".35" cy=".25" r=".9">
+      <stop offset="0" stop-color="#b9d67a"/>
+      <stop offset=".55" stop-color="#6f9a45"/>
+      <stop offset="1" stop-color="#33561f"/>
+    </radialGradient>
+  </defs>
+  <g fill="none" stroke="url(#saA)" stroke-linecap="round">
+    <path d="M34 48 C 62 30, 88 44, 108 76" stroke-width="7"/>
+    <path d="M44 74 C 76 60, 96 76, 112 104" stroke-width="6"/>
+    <path d="M28 108 C 60 96, 86 108, 104 132" stroke-width="7"/>
+    <path d="M58 34 C 84 40, 96 62, 102 92" stroke-width="6"/>
+    <path d="M36 138 C 62 124, 84 132, 98 154" stroke-width="6"/>
+    <path d="M76 92 C 92 98, 100 116, 96 138" stroke-width="5"/>
+  </g>
+  <g transform="translate(136 120) rotate(-24)">
+    <ellipse rx="27" ry="44" fill="url(#carA)"/>
+    <path d="M-14 -34 C -20 -10, -20 12, -14 34 M0 -40 C -5 -12, -5 12, 0 40 M14 -34 C 20 -10, 20 12, 14 34" fill="none" stroke="#2c4a1a" stroke-width="3" opacity=".55"/>
+    <path d="M-6 -46 C -3 -56, 3 -56, 6 -46" fill="none" stroke="#5d7f3a" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(170 176) rotate(28) scale(.72)">
+    <ellipse rx="27" ry="44" fill="url(#carA)"/>
+    <path d="M-14 -34 C -20 -10, -20 12, -14 34 M0 -40 C -5 -12, -5 12, 0 40 M14 -34 C 20 -10, 20 12, 14 34" fill="none" stroke="#2c4a1a" stroke-width="3" opacity=".55"/>
+  </g>
+</svg>

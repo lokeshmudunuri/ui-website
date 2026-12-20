@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">
+  <defs>
+    <linearGradient id="onA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd98a"/>
+      <stop offset=".5" stop-color="#e39a3a"/>
+      <stop offset="1" stop-color="#8e4513"/>
+    </linearGradient>
+    <linearGradient id="onB" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#7a3710"/>
+      <stop offset=".6" stop-color="#d98a2e"/>
+      <stop offset="1" stop-color="#ffe2a6"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke-linecap="round">
+    <path d="M28 78 C 46 52, 78 48, 96 70" stroke="url(#onA)" stroke-width="11"/>
+    <path d="M64 42 C 88 30, 116 40, 126 66" stroke="url(#onB)" stroke-width="10"/>
+    <path d="M110 40 C 140 34, 164 50, 170 76" stroke="url(#onA)" stroke-width="11"/>
+    <path d="M150 66 C 174 66, 190 84, 186 106" stroke="url(#onB)" stroke-width="10"/>
+    <path d="M34 112 C 50 88, 82 84, 104 102" stroke="url(#onB)" stroke-width="11"/>
+    <path d="M78 84 C 104 70, 136 76, 150 100" stroke="url(#onA)" stroke-width="12"/>
+    <path d="M128 96 C 156 88, 180 102, 188 128" stroke="url(#onA)" stroke-width="10"/>
+    <path d="M40 148 C 62 128, 92 130, 110 150" stroke="url(#onA)" stroke-width="12"/>
+    <path d="M96 128 C 122 116, 150 124, 160 148" stroke="url(#onB)" stroke-width="11"/>
+    <path d="M146 142 C 170 138, 186 154, 182 176" stroke="url(#onA)" stroke-width="11"/>
+    <path d="M56 180 C 78 162, 108 164, 124 182" stroke="url(#onB)" stroke-width="11"/>
+    <path d="M110 168 C 132 158, 156 166, 164 188" stroke="url(#onA)" stroke-width="12"/>
+    <path d="M92 64 C 110 52, 132 56, 142 74" stroke="url(#onA)" stroke-width="9"/>
+    <path d="M28 52 C 38 40, 54 38, 64 48" stroke="url(#onB)" stroke-width="9"/>
+    <path d="M154 112 C 168 108, 180 116, 182 132" stroke="url(#onB)" stroke-width="9"/>
+  </g>
+</svg>

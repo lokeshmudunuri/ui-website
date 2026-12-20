@@ -1,7 +1,9 @@
 # Chiranjeevi Dhaba — Project Status
 
-**Last updated:** 2026-12-19 (after Phase 1)
-**Overall status:** Phase 1 complete · Phase 2 next.
+**Last updated:** 2026-12-20 (BIRYANI cinematic home page)
+**Overall status:** Phase 1 complete · Phase 2 in progress (public home page built as a
+BIRYANI demo concept; About/Menu/Reservations/Contact pages still placeholders; server
+modules untracked/WIP and not yet verified by tests).
 
 This is the authoritative, file-level progress log. The project skill
 (`.opencode/skills/restaurant-development/SKILL.md`) holds the conventions; this file
@@ -14,7 +16,7 @@ until it is implemented and verified.
 |---|---|---|
 | 0 | Discovery: inspect repo, starter pack, environment | ✅ Done |
 | 1 | Foundation: docs, skill, workspaces, design system, layout, local DB | ✅ Done |
-| 2 | Customer website: DB schema/seed, public API, Home, About, Menu, Contact | ⏳ Next |
+| 2 | Customer website: DB schema/seed, public API, Home, About, Menu, Contact | 🔄 In progress — Home done (BIRYANI concept); other pages pending |
 | 3 | Booking: availability engine, reservation API, booking form, lookup | ⬜ Pending |
 | 4 | QR digital menu: QR endpoint, admin download/print | ⬜ Pending |
 | 5 | Integrations: Google Reviews/Maps, Instagram (real or honest placeholder) | ⬜ Pending |
@@ -105,6 +107,97 @@ client/src/pages/*.tsx (placeholder pages — replaced in Phase 2)
 - Image-generation tool failed with credential error → used Pexels (Pexels License)
   and CC-licensed Wikimedia/Flickr photos, stored locally, credited on-site.
 - Pages currently render placeholder `PageHero` content only (not counted as built).
+
+---
+
+## Phase 2 — Customer website (in progress)
+
+### Public home page — BIRYANI cinematic concept (done, demo data)
+- Replaced the placeholder `/` page with a **BIRYANI** demo concept that replicates the
+  layout and cinematic scroll transitions of the reference site `https://wrapd.aporka.dev/`
+  (wrap/taco artwork and copy replaced with biryani artwork and copy).
+- Route structure: index route now renders `<HomePage />` → `<BiryaniHome />` **outside**
+  `SiteLayout` (keeps `SettingsProvider`); `/about`, `/menu`, `/reservations`, `/contact`
+  remain inside `SiteLayout` and are still Phase 1 placeholders.
+- Sections (all on one page, `#home`, `#menu`, `#about`, `#location`):
+  - **Loader + hero intro** — BIRYANI loader, staggered headline/poster/ingredients reveal
+    (rAF CSS-variable tweens in `motion.ts`; no GSAP or Three.js added). `FULLY / LOADED`
+    headline, handi poster, hand-drawn spice cutouts, "SLOW COOKED" sticker, two product
+    selectors with coin crops and INR prices.
+  - **Cinematic scroll timeline** (`timeline.ts`) — desktop (≥1000px wide, ≥680px tall,
+    fine pointer, motion allowed) snaps between four stops: Home 0, Menu 1035, About 1845,
+    Location 2475 at 1440×900 (run height 375svh). Wheel/PageDown/PageUp/Home/End
+    navigation, nav clicks, deep links (`/#menu`), the `.wrap-stage` poster travels from
+    the hero into the menu feature panel and fades out at About; section frames and
+    content fade/slide between scenes.
+  - **Menu** — "THE MENU" heading, red feature panel (title, price, description, poster)
+    that follows the selected product, category filters (Biryanis, Kebabs, Sides, Drinks)
+    and dish grid. Overview shows 6 dishes; filters show every matching dish.
+  - **About / reviews** — "Loved by Locals", 4.8/5 demo rating, 3-page carousel of 9
+    fictional reviews (arrows, page dots, keyboard-operable), floating product cutouts,
+    "Demo rating and fictional reviews" disclosure.
+  - **Location / footer** — "FIND US", illustrated map SVG, sample address + hours, Google
+    Maps directions link (searches the sample address), "Demo concept · sample address and
+    hours" disclosure, footer nav anchors, social/contact rendered as disabled
+    `aria-disabled="true"` spans (no fake `mailto:`/external profile links).
+- Non-cinematic fallbacks: reduced-motion and mobile/tablet (`data-static` /
+  `data-touch-stage`) render the stacked static layout with IntersectionObserver reveal
+  (`data-mobile-entered`); short desktop (height < 680) uses CSS reveal keyframes.
+- Demo content lives in one place: `client/src/biryani/data.ts` (products, dishes, reviews,
+  location, disclosures, INR `priceLabel`). Page `<title>`/meta describe it as a fictional
+  concept with sample content only.
+- Assets: 2 hero cutouts + 7 dish cutouts + 6 original spice SVGs in
+  `client/public/assets/biryani/`, self-hosted fonts `bricolage.ttf` / `dm.ttf` in
+  `client/public/assets/` (credits/licences in `docs/IMAGE_CREDITS.md`).
+
+### Files created / modified (this task)
+```
+client/index.html                                 title, meta, theme-color, font/hero preload
+client/src/App.tsx                                index route moved outside SiteLayout
+client/src/pages/HomePage.tsx                     renders <BiryaniHome />
+client/src/biryani/BiryaniHome.tsx                page shell, loader, hero, observers, timeline wiring
+client/src/biryani/MenuSection.tsx                menu heading, feature panel, filters, dishes
+client/src/biryani/ReviewsSection.tsx             about section, carousel, parallax
+client/src/biryani/LocationSection.tsx            map SVG, location info, directions, footer
+client/src/biryani/Emblem.tsx                     logo + handi SVG marks
+client/src/biryani/data.ts                        all demo content + disclosures
+client/src/biryani/motion.ts                      rAF CSS-variable tween helper, media query hook
+client/src/biryani/timeline.ts                    cinematic scroll timeline (destroy/refresh handle)
+client/src/biryani/biryani.css                    scoped reference CSS + loader/intro/review/static rules
+client/public/assets/{bricolage.ttf,dm.ttf}       self-hosted OFL fonts
+client/public/assets/biryani/*                    hero/dish cutouts + spice SVGs
+docs/IMAGE_CREDITS.md                             added BIRYANI asset credits & licences
+docs/PROJECT_STATUS.md · .opencode/skills/restaurant-development/SKILL.md
+```
+
+### Tests performed (this task)
+| Check | Result |
+|---|---|
+| `tsc -p server/tsconfig.json --noEmit` (direct, see caveat) | PASS |
+| `tsc -p client/tsconfig.app.json --noEmit` (direct) | PASS |
+| Client production build (`vite build client`, wasm rollup — see caveat) | PASS — JS 463.79 kB (149.29 kB gzip), CSS 101.55 kB (20.26 kB gzip) |
+| Desktop 1440×900 smoke (Playwright + headless Chrome, `vite preview`) | PASS — loader exits, hero renders, wheel → Menu (1035), PageDown → About (1845), End → Location (2475), Home → 0, nav clicks work, `#menu` deep link opens at Menu with loader skipped |
+| Menu feature at stop 1 (chicken + mutton) | PASS — poster sits right of title/price/description; switching product updates title, price, poster, `aria-pressed` |
+| Menu filters | PASS — Biryanis/Kebabs/Sides/Drinks filter correctly (Kebabs → Tandoori Chicken, Paneer Tikka; Drinks → Mango Lassi, Masala Chai) |
+| Review carousel | PASS — next arrow click and Enter key advance cards/dots; 3 pages |
+| Non-cinematic desktop 1280×640 | PASS — static layout, all sections visible, no overflow |
+| Tablet 820×1180 | PASS — `data-static`/`data-touch-stage`, stacked layout, feature poster below copy, no overflow |
+| Mobile 390×844 (touch) | PASS — hero, "Explore menu" scrolls to `#menu`, filters, review pagination, footer Home → top; 23 reveal targets entered; no horizontal overflow |
+| Reduced motion 1440×900 | PASS — `data-static` static layout, all sections visible, no overflow |
+| Console / network | No page errors; only expected `/api/settings/public` 500 under `vite preview` (no API server running; `SettingsProvider` falls back; home page does not consume API settings) |
+| `npm test` (server integration tests) | NOT RUN — no Docker/PostgreSQL in this environment and no server test files exist under `server/src` yet |
+
+### Caveats / environment notes
+- `npm run typecheck` / `npm run build` scripts fail in this shell because the existing
+  `node_modules` was installed without Windows `.cmd` shims for `tsc`/`vite`/`vitest`;
+  equivalent commands were run directly with `node node_modules/...`. On a fresh
+  `npm install` the npm scripts should be re-run.
+- Windows Application Control blocks Rollup's native `.node` binary here; for local
+  verification `node_modules/rollup` was temporarily swapped for `@rollup/wasm-node@4.71.1`
+  and missing win32 native packages were copied in. `package.json` / `package-lock.json`
+  are unchanged; re-verify `npm run build` after a clean install.
+- The BIRYANI home page uses static demo data from `data.ts`, not the database/API. It is
+  a visual concept only; it does not book tables or process orders.
 
 ---
 

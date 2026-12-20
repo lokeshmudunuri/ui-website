@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">
+  <defs>
+    <linearGradient id="chA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9fe268"/>
+      <stop offset=".45" stop-color="#3aa347"/>
+      <stop offset="1" stop-color="#0d4f26"/>
+    </linearGradient>
+    <linearGradient id="chStem" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7fbf4e"/>
+      <stop offset="1" stop-color="#2c6a2f"/>
+    </linearGradient>
+  </defs>
+  <path d="M176 28 C 160 40, 150 54, 146 68" fill="none" stroke="url(#chStem)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M160 52 C 130 42, 104 62, 92 96 C 80 130, 62 158, 28 186 C 66 176, 96 160, 114 128 C 130 100, 148 82, 174 72 C 166 62, 162 56, 160 52Z" fill="url(#chA)"/>
+  <path d="M152 62 C 128 62, 110 82, 100 108 C 90 134, 76 154, 54 172" fill="none" stroke="#d8ffb0" stroke-width="5" stroke-linecap="round" opacity=".38"/>
+  <path d="M158 54 C 150 62, 144 72, 140 82" fill="none" stroke="#1d5e2b" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+  <path d="M160 52 C 150 44, 138 42, 128 46 C 138 52, 148 58, 160 64 C 168 60, 172 54, 176 48 C 170 50, 164 50, 160 52Z" fill="#2f7d3b"/>
+</svg>

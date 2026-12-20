@@ -102,6 +102,35 @@ see §4.
 - Veg / non-veg marks follow Indian convention: green square with dot (veg), brown/red
   triangle with dot (non-veg).
 
+### BIRYANI home page concept (`client/src/biryani/`)
+
+The public `/` page is a **separate visual concept** (BIRYANI) from the Chiranjeevi Dhaba
+design system above. It follows the reference layout/scroll behaviour of
+`https://wrapd.aporka.dev/` and must keep its demo disclosures:
+
+- Palette: yellow `#FFB627`, red `#E74C3C`, cream `#FFF1D6`, espresso `#241815`.
+- Fonts: Bricolage Grotesque (display) + DM Sans (body), self-hosted in
+  `client/public/assets/` (`bricolage.ttf`, `dm.ttf`).
+- All styles are scoped under `.biryani-site` in `client/src/biryani/biryani.css`
+  (Tailwind preflight is neutralised for headings inside the scope).
+- All copy, prices (INR `₹`), products, dishes, fictional reviews and the sample address
+  live in `client/src/biryani/data.ts`. Disclosures ("Demo rating and fictional reviews",
+  "Demo concept · sample address and hours") must stay visible.
+- No real restaurant contact details exist yet: Contact/social entries are disabled
+  `aria-disabled="true"` spans, never fake `mailto:` or profile links.
+- No GSAP/Three.js: motion uses rAF CSS-variable tweens (`motion.ts`) + CSS keyframes;
+  the reference 3D `.glb` stage is replaced by transparent WebP poster cutouts.
+- `timeline.ts` implements the desktop cinematic scroll stops (Home/Menu/About/Location).
+  `@property` declarations use `inherits:false`, so every CSS variable is set on the
+  element whose rule consumes it (`wrap-*`/`stage-alpha` → `.wrap-stage`, `back-*` →
+  `.section-frame`, etc.). Call the returned `refresh()` after layout-affecting changes.
+- Mobile/tablet and reduced-motion fall back to the static stacked layout
+  (`data-static` / `data-touch-stage`, IntersectionObserver `data-mobile-entered`);
+  short desktop windows (height < 680) use CSS reveal keyframes.
+- Menu feature composition: biryani posters are wider than the reference wrap, so
+  `.wm-feature-wrap` is tuned per breakpoint (right of copy on desktop/mobile, below copy
+  on tablet) to keep the title/price/description readable.
+
 ### Responsive behaviour
 
 Mobile-first. Test at 375px, 768px, 1280px, 1536px. No horizontal scroll. Sticky mobile
@@ -181,8 +210,10 @@ client/src
     menu/         MenuCard, CategoryBar, MenuSearch
     reservations/ BookingForm, BookingSuccess, BookingLookup, SlotPicker
     admin/        AdminLayout, StatCard, ReservationDetail, MenuItemForm, etc.
-  pages/          HomePage, AboutPage, MenuPage, ReservationsPage, ContactPage,
-                  NotFoundPage, admin/*
+  pages/          HomePage (renders BiryaniHome), AboutPage, MenuPage, ReservationsPage,
+                  ContactPage, NotFoundPage, admin/*
+  biryani/        BiryaniHome, MenuSection, ReviewsSection, LocationSection, Emblem,
+                  data.ts, motion.ts, timeline.ts, biryani.css (public home concept)
   lib/            api.ts (typed fetch client), types.ts, format.ts, constants.ts
   context/        SettingsContext, AuthContext
 ```
@@ -241,6 +272,9 @@ Migration: `supabase/migrations/0001_init.sql` (+ `0002_rls.sql`, `seed.sql`).
 - Mobile-first classes; verify layouts at 375 / 768 / 1280 px.
 - Admin pages live under `/admin`, are wrapped by `RequireAdmin`, and never rely on
   hidden UI for security (server enforces auth).
+- The public `/` route is the BIRYANI concept and renders outside `SiteLayout`; it uses
+  its own scoped styles/data (see §3) and must never present its demo reviews, rating,
+  address, hours or prices as verified Chiranjeevi Dhaba facts.
 
 ---
 
@@ -343,18 +377,33 @@ Migration: `supabase/migrations/0001_init.sql` (+ `0002_rls.sql`, `seed.sql`).
   drawer), Footer, page shell, placeholder routes.
 - Local PostgreSQL via `docker-compose.yml`.
 
+### Phase 2 — Customer website (in progress)
+- **BIRYANI cinematic home page (done, demo data)** — `/` now renders the BIRYANI
+  concept (`client/src/biryani/`): loader + hero intro, `FULLY / LOADED` hero with
+  product selector (Chicken Dum ₹349 / Mutton Dum ₹429), four-stop cinematic scroll
+  timeline (Home 0, Menu 1035, About 1845, Location 2475 at 1440×900), travelling handi
+  poster, menu with category filters and 9 dishes, 3-page fictional review carousel,
+  location section with illustrated map + sample address/hours + Google Maps directions
+  link, footer with disabled social/contact spans. Static fallbacks for mobile/tablet,
+  reduced motion and short desktop windows. Assets credited in `docs/IMAGE_CREDITS.md`.
+- Still pending for Phase 2: DB schema/seed + public API wiring, About/Menu/Reservations/
+  Contact pages (still Phase 1 placeholders), replacing the home demo data with real
+  owner-confirmed content.
+
 ---
 
 ## 12. Current development phase
 
-**Phase 1 — Foundation is complete. Next: Phase 2 — Customer website.**
+**Phase 2 — Customer website is in progress.** Public home page is built as the BIRYANI
+cinematic concept (demo data, static content). Next: DB-backed public API + remaining
+customer pages (About, Menu, Reservations, Contact) with real data.
 
 ---
 
 ## 13. Pending features
 
-- [ ] Phase 2 — DB schema + migration + seed; public menu API; Home, About, Menu,
-      Contact pages with full design.
+- [ ] Phase 2 — DB schema + migration + seed; public menu API; Home (BIRYANI concept
+      done with demo data), About, Menu, Contact pages with full design and real data.
 - [ ] Phase 3 — Reservation API (availability, transactional booking, lookup), booking
       form, confirmation, status lookup.
 - [ ] Phase 4 — QR code endpoint + admin download/print UI (endpoint may land in 2).
@@ -378,5 +427,16 @@ Migration: `supabase/migrations/0001_init.sql` (+ `0002_rls.sql`, `seed.sql`).
 | Phase 1 | `docker compose up -d db` | PASS — Postgres 17 healthy on :5433 |
 | Phase 1 | Image generation tool | Not available (credential error) → used locally stored Pexels/CC placeholder photos, credited in `docs/IMAGE_CREDITS.md` |
 | Phase 1 | `npm install` | Required `--legacy-peer-deps` (npm 11 arborist bug with vitest peers); `.npmrc` records this |
+| 2026-12-20 | `tsc -p server/tsconfig.json --noEmit` + `tsc -p client/tsconfig.app.json --noEmit` (run directly; npm scripts lack `.cmd` shims in this `node_modules`) | PASS — both exit 0 |
+| 2026-12-20 | Client production build via Vite with `@rollup/wasm-node` (native Rollup `.node` blocked by Windows Application Control here) | PASS — JS 463.79 kB (149.29 kB gzip), CSS 101.55 kB (20.26 kB gzip) |
+| 2026-12-20 | Playwright smoke @1440×900 (`vite preview`): loader, hero intro, wheel → Menu 1035, PageDown → About 1845, End → Location 2475, Home → 0, nav clicks, `/#menu` deep link | PASS — stops match reference; no page errors |
+| 2026-12-20 | Menu feature composition (chicken + mutton) + category filters | PASS — poster right of copy on desktop/mobile, below copy on tablet; filters correct |
+| 2026-12-20 | Review carousel (click + Enter) | PASS — 3 pages advance, dots update |
+| 2026-12-20 | Responsive/static checks: 1280×640, 820×1180, 390×844 touch, reduced-motion 1440×900 | PASS — static fallbacks render all sections, 23 mobile reveal targets, no horizontal overflow |
+| 2026-12-20 | `npm test` (server integration tests) | NOT RUN — no Docker/PostgreSQL available in this environment and no test files exist under `server/src` yet |
+| 2026-12-20 | `vite preview` network log | Only expected 500 on `/api/settings/public` (API server not running under preview; `SettingsProvider` falls back to defaults; home page uses `data.ts`) |
 
-_No known bugs yet. This table is updated after every test run._
+_Known caveats:_ npm scripts (`typecheck`/`build`/`test`) need a clean `npm install` with
+working `.bin` shims and Rollup native binaries; the `/api/settings/public` 500 under
+`vite preview` is expected without the API server (use `npm run dev`). No known bugs in
+the home page.
